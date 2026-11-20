@@ -2,6 +2,8 @@
 # Usage: lint-prose.sh <file>...
 # Greps each file for banned words, phrases, placeholders and chatbot/citation residue.
 # Prints "file:line: pattern" per hit. Exit 1 when any hit exists, 0 when clean.
+# Also prints "file:line: warn: ..." for a sentence over 30 words or a paragraph over
+# 6 sentences. A warning asks for a second look and never changes the exit code.
 
 if [ "$#" -eq 0 ]; then
   echo "usage: lint-prose.sh <file>..." >&2
@@ -26,5 +28,27 @@ for f in "$@"; do
     printf '%s\n' "$out"
     [ "$status" -eq 0 ] && status=1
   fi
+  awk -v f="$f" '
+    function flush(   n, i, parts, w, tmp, sentences) {
+      if (para == "") return
+      n = split(para, parts, /[.!?]+[)"]*[ \t]+/)
+      sentences = 0
+      for (i = 1; i <= n; i++) {
+        w = split(parts[i], tmp, /[ \t]+/)
+        if (parts[i] ~ /[A-Za-z]/) sentences++
+        if (w > 30) printf "%s:%d: warn: sentence of %d words\n", f, start, w
+      }
+      if (sentences > 6) printf "%s:%d: warn: paragraph of %d sentences\n", f, start, sentences
+      para = ""
+    }
+    NR == 1 && /^---[ \t]*$/ { front = 1; next }
+    front { if (/^---[ \t]*$/) front = 0; next }
+    /^[ \t]*(```|~~~)/ { flush(); fence = !fence; next }
+    fence { next }
+    /^[ \t]*$/ || /^[ \t]*[|#>]/ { flush(); next }
+    /^[ \t]*([-*+]|[0-9]+\.)[ \t]/ { flush() }
+    { if (para == "") start = NR; para = para " " $0 }
+    END { flush() }
+  ' "$f"
 done
 exit "$status"

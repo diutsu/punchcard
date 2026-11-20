@@ -17,6 +17,8 @@ One line per user-visible change or project milestone, newest first.
 - The `punchcard` output style folds its "What ADHD changes" and "Pre-send check" sections into the tone, honesty and rule lines, from 4.6k to 4.0k characters.
 - Each skill has at most 5 hard rules, and none of them restates its own body: 233 rules went down to 56, with each instruction kept in one place.
 - Skill descriptions are capped at 300 characters and keep only triggers and Do NOT load pointers, which cuts the always-loaded description text from about 22k to 12k characters.
+- `writing-style` in `techdocs` starts from the reader: name who reads the doc and what they can already reach, set the depth by that, go from general to specific, keep exceptions out of the main line, do not copy code, config values or entity lists, name teams and link their channel. The guide has a before-and-after example for each of these.
+- `lint-prose.sh` warns about a sentence over 30 words or a paragraph over 6 sentences. A warning does not fail the lint.
 - The `backlog` skill is now `tracker`; "backlog" names only the state.
 - `prioritise` ranks only to-do tasks, validates them through `backlog-review`, lists quick wins and no longer groups by module.
 - Closing a task leaves one short closing comment: `done, closing` (optional), `stale task, closing`, `duplicated task, closing` or `merged with <ID>, closing`.
