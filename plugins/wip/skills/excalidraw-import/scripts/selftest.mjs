@@ -47,5 +47,15 @@ for (const label of nasty) {
   assert.ok(!s.split('\n').some((l) => /^\s*$/.test(l)), `blank line left in ${where}`);
   assert.ok(!s.split('\n').some((l) => /(^|\s)\^[A-Za-z0-9_-]+$/.test(l)), `block id left in ${where}`);
 }
+// Plugin-executable inline code: no bare backtick, no template or Dataview opener.
+const plugin = ['`', 'a ` b', '`$= dv.pages().length`', '`= this.file.name`', '=this.file.name', '<% tp.system.clipboard() %>', '`<% tp.file.title %>`', '<%%>', '%%>'];
+for (const label of plugin) {
+  const s = safeLabel(label);
+  const where = JSON.stringify(label);
+  assert.ok(!/`(?!​)/.test(s), `bare backtick left in ${where}`);
+  assert.ok(!/<%|%>|\$=/.test(s), `plugin opener left in ${where}`);
+  assert.ok(!/^[ \t]*=/m.test(s), `leading = left in ${where}`);
+  assert.equal(s.replace(/​/g, ''), label, `label changed beyond ZWSP in ${where}`);
+}
 assert.equal(safeLabel('Login flow'), 'Login flow');
 console.log('ok escaping');

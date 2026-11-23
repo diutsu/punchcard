@@ -35,13 +35,20 @@ const ZWSP = '\u200b';
 
 // Label text is untrusted. A zero-width space inside each structural token keeps the visible
 // label readable and works the same in every Markdown renderer, unlike backslash escapes.
+// Every backtick is split and the openers of Templater (`<% %>`) and Dataview (`$=`, `=`) code are
+// broken, because those plugins execute inline code and template tags found in a note.
 export function safeLabel(text) {
   return String(text)
     .replace(/\r/g, '')
     .split('\n')
     .filter((line) => !/^\s*$/.test(line))
     .join('\n')
-    .replace(/([%[`~])\1+/g, (m) => m.split('').join(ZWSP))
+    .replace(/([%[~])\1+/g, (m) => m.split('').join(ZWSP))
+    .replace(/`/g, `\`${ZWSP}`)
+    .replace(/<%/g, `<${ZWSP}%`)
+    .replace(/%>/g, `%${ZWSP}>`)
+    .replace(/\$=/g, `$${ZWSP}=`)
+    .replace(/^([ \t]*)=/gm, `$1${ZWSP}=`)
     .replace(/!\[/g, `!${ZWSP}[`)
     .replace(/\]\(/g, `]${ZWSP}(`)
     .replace(/<(?=[A-Za-z!/?])/g, `<${ZWSP}`)
