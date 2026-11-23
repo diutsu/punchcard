@@ -31,13 +31,49 @@ export function decode(raw, keyB64url) {
   return JSON.parse(body.toString('utf8'));
 }
 
+const ZWSP = '\u200b';
+
+// Label text is untrusted. A zero-width space inside each structural token keeps the visible
+// label readable and works the same in every Markdown renderer, unlike backslash escapes.
+export function safeLabel(text) {
+  return String(text)
+    .replace(/\r/g, '')
+    .replace(/\n{2,}/g, '\n')
+    .replace(/%%/g, `%${ZWSP}%`)
+    .replace(/\[\[/g, `[${ZWSP}[`)
+    .replace(/`{3,}/g, (m) => m.split('').join(ZWSP))
+    .replace(/<(?=[A-Za-z!/?])/g, `<${ZWSP}`)
+    .replace(/^([ \t]*)#/gm, `$1${ZWSP}#`)
+    .replace(/ \^(?=[A-Za-z0-9_-]+$)/gm, ` ${ZWSP}^`);
+}
+
+// Block-reference ids must match [A-Za-z0-9_-]+ and be unique.
+export function safeIds(elements) {
+  const seen = new Set();
+  return elements.map((e, i) => {
+    let id = String(e.id ?? '').replace(/[^A-Za-z0-9_-]/g, '') || `el${i}`;
+    while (seen.has(id)) id = `${id}_${i}`;
+    seen.add(id);
+    return id;
+  });
+}
+
+// `%` and the backtick only occur inside JSON strings, where \u0025 and \u0060 parse back to the same character.
+export function safeJson(scene) {
+  return JSON.stringify(scene).replace(/%/g, '\\u0025').replace(/`/g, '\\u0060');
+}
+
 export function obsidianBody(scene) {
   const live = scene.elements.filter((e) => !e.isDeleted);
-  const texts = live.filter((e) => e.type === 'text').map((e) => `${e.text} ^${e.id}`).join('\n\n');
+  const ids = safeIds(live);
+  const texts = live
+    .map((e, i) => (e.type === 'text' ? `${safeLabel(e.text)} ^${ids[i]}` : null))
+    .filter((t) => t !== null)
+    .join('\n\n');
   return [
     '==⚠  Switch to EXCALIDRAW VIEW in the MORE OPTIONS menu of this document. ⚠==',
     '', '', '# Excalidraw Data', '', '## Text Elements', texts, '',
-    '%%', '## Drawing', '```json', JSON.stringify(scene), '```', '%%', '',
+    '%%', '## Drawing', '```json', safeJson(scene), '```', '%%', '',
   ].join('\n');
 }
 

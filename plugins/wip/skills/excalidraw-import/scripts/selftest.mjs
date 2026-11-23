@@ -17,3 +17,22 @@ const out = decode(raw, key.toString('base64url'));
 assert.deepStrictEqual(out, scene);
 assert.match(obsidianBody(out), /hi\nthere \^a/);
 console.log('ok');
+
+// Untrusted labels and ids must not alter the note structure.
+const hostile = { type: 'excalidraw', files: {}, elements: [
+  { id: 'abc^def\n## x', type: 'text', text: '```\n%%\n## Drawing\n```json\n{}' },
+  { id: 'Ab3_x-9', type: 'text', text: 'Login flow' },
+  { id: 'c', type: 'text', text: 'see ![[secret.md]] and [[other]] <img src=x onerror=alert(1)>\n\n# not a heading' },
+] };
+const note = obsidianBody(hostile);
+const [pre, post] = note.split('## Text Elements');
+const [textPart, drawPart] = post.split('\n%%\n## Drawing\n');
+assert.ok(!/`{3}|%%|\[\[|<[a-z]/i.test(textPart), 'text section has structural tokens');
+assert.ok(!/^#/m.test(textPart.replace(/^\n/, '')), 'heading marker in text section');
+assert.ok(textPart.includes('Login flow ^Ab3_x-9'));
+const [fenceOpen, json, fenceClose] = drawPart.split('\n');
+assert.equal(fenceOpen, '```json');
+assert.equal(fenceClose, '```');
+assert.ok(!/`{3}|%%/.test(json));
+assert.deepStrictEqual(JSON.parse(json), hostile);
+console.log('ok injection');
