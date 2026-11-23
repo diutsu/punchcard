@@ -35,6 +35,13 @@
       "keywords": ["tasks", "backlog", "prioritisation"]
     },
     {
+      "name": "personal-wiki",
+      "source": "./plugins/personal-wiki",
+      "description": "Build, operate, maintain and review a personal Obsidian wiki through the `wiki` CLI: setup, capture, recall, audit and todos.",
+      "category": "productivity",
+      "keywords": ["wiki", "obsidian", "notes", "vault"]
+    },
+    {
       "name": "wip",
       "source": "./plugins/wip",
       "description": "Draft skills proposed by skill-reviewer, held here until promoted into another plugin.",
