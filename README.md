@@ -12,6 +12,7 @@ Repository: `https://github.com/diutsu/punchcard`
 | `coding` | The work loop and the per-work-type skills for writing, reviewing, investigating and operating code, plus two agents |
 | `techdocs` | Writing technical docs: one prose style, doc templates, the Diataxis layout, sourced research |
 | `project-management` | Tasks in the project's configured tracker, what's next, prioritisation, backlog review, bug reports, and the product-direction session |
+| `personal-wiki` | A personal Obsidian wiki through the `wiki` CLI: setup, capture, recall, audit, todos |
 | `wip` | Draft skills proposed by `skill-reviewer` and draft agents, held until promoted |
 
 ## Skills
@@ -78,6 +79,19 @@ Agents: `reviewer` (clean-context scoring of a plan or diff) and `suite-runner` 
 | `backlog-review` | Find done, stale and duplicate open tasks, titles first, and close them with evidence |
 | `product-direction` | Bring requirements, PRDs and vision in line with what the user now wants, settle conflicts, decide when each change is built |
 | `bug-report` | File a new issue reported outside the current task: settle the expected behaviour with the user and name the docs that change |
+
+### personal-wiki
+
+| Skill | Purpose |
+|---|---|
+| `wiki-model` | Look up the vault model: frontmatter keys, roles, expiry, tags, naming and links |
+| `wiki-setup` | Prepare a folder as a personal wiki |
+| `capture` | File a blob, a link or a finished report into the right place with valid frontmatter |
+| `recall` | Answer "what do we know about X" from the vault, sources of truth first |
+| `audit` | Run `wiki audit` and `wiki fix`; judge what the CLI leaves open |
+| `todo` | Add a todo line to the weekly note, or a task note |
+
+Agent: `vault-librarian` (read-only lookup of where things live).
 
 ## Install
 

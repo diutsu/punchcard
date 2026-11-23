@@ -12,7 +12,7 @@ How the punchcard marketplace is built and why it is split this way.
 
 ## Plugins
 
-The marketplace ships five plugins. Each owns a territory, so a rule has one home and a user can install only what a project needs.
+The marketplace ships six plugins. Each owns a territory, so a rule has one home and a user can install only what a project needs.
 
 | Plugin | Territory |
 |---|---|
@@ -20,6 +20,7 @@ The marketplace ships five plugins. Each owns a territory, so a rule has one hom
 | `coding` | Doing and reviewing code work, tests, scripts, operations, data and experiment discipline |
 | `techdocs` | Writing, structuring and reviewing technical documents |
 | `project-management` | Tasks, priorities, closing and progress |
+| `personal-wiki` | Building, operating and keeping valid a personal Obsidian wiki through the `wiki` CLI |
 | `wip` | Drafts only, never relied on |
 
 Plugins declare no dependencies on each other. Cross-plugin dependency behaviour is untested on a real install, so skills refer to siblings by name.

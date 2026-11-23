@@ -3,7 +3,7 @@
   "name": "punchcard",
   "interface": {
     "displayName": "punchcard",
-    "description": "diutsu's personal agent plugin marketplace: always-on rules, coding loop, technical docs, and task management."
+    "description": "diutsu's personal agent plugin marketplace: always-on rules, coding loop, technical docs, task management and personal wiki skills."
   },
   "plugins": [
     {
@@ -47,6 +47,18 @@
       "source": {
         "source": "local",
         "path": "./plugins/project-management"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "personal-wiki",
+      "source": {
+        "source": "local",
+        "path": "./plugins/personal-wiki"
       },
       "policy": {
         "installation": "AVAILABLE",

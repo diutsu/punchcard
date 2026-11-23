@@ -1,0 +1,8 @@
+{
+  "name": "personal-wiki",
+  "version": "0.1.0",
+  "description": "Build, operate, maintain and review a personal Obsidian wiki through the `wiki` CLI: setup, capture, recall, audit and todos.",
+  "author": { "name": "diutsu" },
+  "repository": "https://github.com/diutsu/punchcard",
+  "skills": "./skills/"
+}

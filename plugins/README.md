@@ -1,6 +1,6 @@
 # plugins/
 
-One folder per plugin: `punchcard`, `coding`, `techdocs`, `project-management`, and `wip`. To add your own:
+One folder per plugin: `punchcard`, `coding`, `techdocs`, `project-management`, `personal-wiki`, and `wip`. To add your own:
 
 ```text
 plugins/<name>/

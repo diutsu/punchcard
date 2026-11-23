@@ -28,8 +28,10 @@ A share link holds an encrypted, compressed scene. The server stores the blob; t
 2. Decode. Add `--obsidian` when the target is an Obsidian vault with the Excalidraw plugin.
 
    ```bash
-   node "${CLAUDE_SKILL_DIR}/scripts/decode.mjs" "<share-url>" "<scratch-dir>" [--obsidian]
+   node ./scripts/decode.mjs "<share-url>" "<scratch-dir>" [--obsidian]
    ```
+
+   Paths are relative to this skill folder.
 
    Output: `scene.json`, `scene.obsidian.md` (with `--obsidian`), then a JSON line of element counts and one line per text label.
 3. Read the label list. State what the drawing shows in two lines and name anything that looks cut off (zero text elements, many deleted elements). Ask only if the intent is unclear.
@@ -64,6 +66,8 @@ The blob layout comes from those working decoders; `selftest.mjs` proves the scr
 
 Re-verification commands:
 ```bash
-node "${CLAUDE_SKILL_DIR}/scripts/selftest.mjs"
-node "${CLAUDE_SKILL_DIR}/scripts/decode.mjs" "<share-url>" "$(mktemp -d)"
+node ./scripts/selftest.mjs
+node ./scripts/decode.mjs "<share-url>" "$(mktemp -d)"
 ```
+
+Paths are relative to this skill folder.

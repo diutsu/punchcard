@@ -7,6 +7,7 @@ One line per user-visible change or project milestone, newest first.
 ### Added
 
 - `personal-wiki` plugin for a personal Obsidian wiki run through the `wiki` CLI: `wiki-model` (the vault model), `wiki-setup`, `capture`, `recall` with the `vault-librarian` agent, `audit` (on `wiki audit` and `wiki fix`) and `todo`.
+- `personal-wiki` ships a root `plugin.json`, `.codex-plugin/plugin.json` and an entry in `.agents/plugins/marketplace.json`, like the other plugins.
 - `backlog-review` in `project-management`: finds done, stale and duplicate open tasks, starting from titles and opening only the suspects, and closes them with cited evidence after one confirmation.
 - `whats-next` in `project-management`: shows the in-progress and in-review tasks, the ones that need the user first, and flags stuck work.
 - The done-when check in `validation-and-qa`: before a task closes, every done-when item gets evidence or is marked missed.

@@ -25,6 +25,7 @@ Add the marketplace and enable the plugins a project needs.
    /plugin install coding@punchcard
    /plugin install techdocs@punchcard
    /plugin install project-management@punchcard
+   /plugin install personal-wiki@punchcard
    ```
 
 3. Reload plugins or restart the session.
