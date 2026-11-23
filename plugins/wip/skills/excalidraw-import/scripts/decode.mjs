@@ -38,13 +38,15 @@ const ZWSP = '\u200b';
 export function safeLabel(text) {
   return String(text)
     .replace(/\r/g, '')
-    .replace(/\n{2,}/g, '\n')
-    .replace(/%%/g, `%${ZWSP}%`)
-    .replace(/\[\[/g, `[${ZWSP}[`)
-    .replace(/`{3,}/g, (m) => m.split('').join(ZWSP))
+    .split('\n')
+    .filter((line) => !/^\s*$/.test(line))
+    .join('\n')
+    .replace(/([%[`~])\1+/g, (m) => m.split('').join(ZWSP))
+    .replace(/!\[/g, `!${ZWSP}[`)
+    .replace(/\]\(/g, `]${ZWSP}(`)
     .replace(/<(?=[A-Za-z!/?])/g, `<${ZWSP}`)
     .replace(/^([ \t]*)#/gm, `$1${ZWSP}#`)
-    .replace(/ \^(?=[A-Za-z0-9_-]+$)/gm, ` ${ZWSP}^`);
+    .replace(/(^|\s)\^(?=[A-Za-z0-9_-]+$)/gm, `$1${ZWSP}^`);
 }
 
 // Block-reference ids must match [A-Za-z0-9_-]+ and be unique.

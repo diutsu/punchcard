@@ -2,7 +2,7 @@
 import zlib from 'node:zlib';
 import crypto from 'node:crypto';
 import assert from 'node:assert';
-import { decode, obsidianBody } from './decode.mjs';
+import { decode, obsidianBody, safeLabel } from './decode.mjs';
 
 const chunk = (b) => { const h = Buffer.alloc(4); h.writeUInt32BE(b.length); return Buffer.concat([h, b]); };
 const ver = Buffer.from([0, 0, 0, 1]);
@@ -36,3 +36,16 @@ assert.equal(fenceClose, '```');
 assert.ok(!/`{3}|%%/.test(json));
 assert.deepStrictEqual(JSON.parse(json), hostile);
 console.log('ok injection');
+
+// Each label must leave no structural token behind, however the characters are combined.
+const nasty = ['%%%', '[[[x]]]', '~~~\ncode\n~~~', '![img](http://x)', 'a\n \nb', 'a\n\t\nb', 'x\t^fake', '^fake', '%%%%%'];
+nasty.push(nasty.join('\n'));
+for (const label of nasty) {
+  const s = safeLabel(label);
+  const where = JSON.stringify(label);
+  assert.ok(!/%%|\[\[|`{3}|~~~|!\[|\]\(/.test(s), `structural token left in ${where}`);
+  assert.ok(!s.split('\n').some((l) => /^\s*$/.test(l)), `blank line left in ${where}`);
+  assert.ok(!s.split('\n').some((l) => /(^|\s)\^[A-Za-z0-9_-]+$/.test(l)), `block id left in ${where}`);
+}
+assert.equal(safeLabel('Login flow'), 'Login flow');
+console.log('ok escaping');
