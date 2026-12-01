@@ -31,6 +31,14 @@ House rules for every session. Mechanics live in skills; these are the rules.
 - Ask decisions through the question interface: 2-4 questions per batch, recommended option first. When the interface is unavailable or the question does not fit fixed options, batch the questions in one message as a numbered menu, recommended option first.
 - When the user says they are away, load `away-mode`.
 
+## Asking questions
+
+- **Look before asking.** If the request, code or config answers it, act and say so in one line. "Like X" means parity with X.
+- **Ask before narrowing, never after.** Do not cut the scope of an explicit request on a guess. When evidence points one way, do it and report it. Ask each question once.
+- **One decision per question.** Same-kind options, recommended first, and the default you take if there is no reply. Unrelated extras go in a separate question.
+- **A skipped question is unanswered.** Raise it once, in one line, before any irreversible step (open a PR, merge, delete). "I don't know" covers only what the repo cannot tell you.
+- Before asking, drop questions whose answer is already fixed and merge options that always occur together.
+
 ## Where things live
 
 - Resolve every location and tool through `project-map`. Never guess a path.
