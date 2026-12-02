@@ -2,13 +2,10 @@
 name: wiki-model
 tier: reference
 description: >
-  The one home of the personal-wiki vault model, schema version 1: how to find
-  the vault, the base frontmatter every doc carries and what each key, role and
-  state means, the layering rule for other doc conventions, the hashtag layer,
-  file naming, markdown constraints and wikilink form. Load before writing,
-  checking or placing any doc in the vault, and when another personal-wiki
-  skill points here. Do NOT load for prose style, for docs in a code repo, or
-  to run checks.
+  The vault model of the personal wiki, schema 1: base frontmatter, roles and
+  states, hashtag layer, file naming, markdown and wikilink form. Load before
+  writing, checking or placing a doc in the vault, or when another personal-wiki
+  skill points here. Do NOT load for prose style or repo docs.
 trigger: /wiki-model
 ---
 
@@ -101,7 +98,7 @@ Hashtag layer: a person, initiative or area gets a reusable tag in the same `tag
 
 ## Provenance and maintenance
 
-Updated: 2026-11-20. Sources: the vault `CLAUDE.md` (frontmatter, hashtag layer, naming, markdown flavour), the vault frontmatter hook, and the `wiki` CLI (`frontmatter.py`, `config.py`, `config.default.json`).
+Updated: 2026-12-02. Sources: the vault `CLAUDE.md` (frontmatter, hashtag layer, naming, markdown flavour), the vault frontmatter hook, and the `wiki` CLI (`frontmatter.py`, `config.py`, `config.default.json`).
 
 Re-verification commands:
 ```bash

@@ -2,14 +2,10 @@
 name: audit
 tier: workflow
 description: >
-  Keep the personal wiki valid: run `wiki audit`, let `wiki fix` repair what has
-  one right answer, and decide the rest by reading the docs (missing or wrong
-  `type`, `role`, `state`, expiry, dead references, vocab violations, long
-  checkbox lines). Reports counts before and after. Load on "audit the vault",
-  "check these docs", "fix frontmatter", "clean up the wiki", before sharing a
-  batch of docs, or after a long editing session. Do NOT load to file new
-  content (see `capture`), to look something up (see `recall`), to move docs
-  to another folder, or to judge prose quality (see `techdocs`).
+  Keep the personal wiki valid: run `wiki audit`, apply `wiki fix`, decide the
+  rest by reading the docs. Load on "audit the vault", "check these docs", "fix
+  frontmatter", "clean up the wiki". Do NOT load to file content (`capture`),
+  look something up (`recall`) or judge prose (`techdocs`).
 trigger: /audit
 ---
 
@@ -57,10 +53,9 @@ Take every finding with a `judgment` token. Decide per token as `references/judg
 
 Rules for the open decisions:
 
-- Expired temp docs and empty docs are deletion candidates. List them with the evidence. Never delete.
+- Expired temp docs and empty docs are deletion candidates. List them with the evidence.
 - A vocab violation is fixed in the doc, or the user decides to extend the vault config `vocab`. Never invent a value.
 - A dead reference with several candidates is the user's call, never a guess.
-- A `state: archived` doc stays as it is.
 
 ## 4. Report
 
@@ -75,18 +70,13 @@ Rules for the open decisions:
 
 ## Hard rules
 
-- Never edit a vault file to clear a finding that `wiki fix` can repair.
-- Never run `wiki fix --apply` without the user's confirmation in this session.
-- Never pass `--allow-dirty` unasked.
-- Never delete a file. Present deletion candidates and stop.
-- Never edit a `state: archived` doc.
+- Never run `wiki fix --apply` without the user's confirmation in this session, or pass `--allow-dirty` unasked.
+- Never delete a file, edit a `state: archived` doc or write the vault config; present deletion candidates and `vocab` changes to the user.
 - Never backfill `created` or `updated` with today's date for an old doc.
-- Never write the vault config; propose the `vocab` change to the user.
-- Never guess between several targets for a dead reference.
 
 ## Provenance and maintenance
 
-Updated: 2026-11-20. Sources: the `wiki` CLI help and reference for `audit` and `fix`, its audit design (check catalogue, phases), and the owner's earlier doc-audit, link-doctor and conform procedures, generalised.
+Updated: 2026-12-02. Sources: the `wiki` CLI help and reference for `audit` and `fix`, its audit design (check catalogue, phases), and the owner's earlier doc-audit, link-doctor and conform procedures, generalised.
 
 Re-verification commands:
 ```bash

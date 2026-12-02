@@ -2,19 +2,16 @@
 name: recall
 tier: workflow
 description: >
-  Answer "what do we know about X" from the personal wiki, from any session:
-  search the vault, rank source-of-truth docs above derived and temp ones, flag
-  stale, archived and expired docs before the user acts on them, and cite every
-  claim as a wikilink. Load when the user asks what is known, decided or
-  written down about a topic, wants a refresher, or asks "did we already write
-  this". Do NOT load to file, edit or fix docs, to check vault hygiene, or to
-  read code in a repo.
+  Answer "what do we know about X" from the personal wiki: search the vault,
+  rank source-of-truth docs first, flag stale docs, cite wikilinks. Load when
+  the user asks what is known or decided about a topic, or "did we already write
+  this". Do NOT load to file or fix docs or read repo code.
 trigger: /recall
 ---
 
 # /recall
 
-Answers from what the vault says, not from memory. Read-only. The vault model (roles, state, `expires`) lives in `wiki-model`; this skill applies it and does not restate it.
+Answers from what the vault says, not from memory. The vault model (roles, state, `expires`) lives in `wiki-model`; this skill applies it and does not restate it.
 
 ## When NOT to use this skill
 
@@ -73,15 +70,10 @@ Attach the flag to the claim it weakens, not to a closing disclaimer.
 ## Hard rules
 
 - Never write, move or delete anything in the vault.
-- Never state a claim you did not read in a doc.
-- Never rank a doc as `sot` when its `role` is missing.
-- Never cite a doc as a backticked path. Use a wikilink.
-- Never hide a stale, archived or expired flag in a footer.
-- Never restate `wiki-model`. Point to it.
 
 ## Provenance and maintenance
 
-Updated: 2026-11-20. Sources: the `wiki` CLI verbs `obs`, `find`, `open` and `doctor`, and `wiki-model`.
+Updated: 2026-12-02. Sources: the `wiki` CLI verbs `obs`, `find`, `open` and `doctor`, and `wiki-model`.
 
 Re-verification commands:
 ```bash

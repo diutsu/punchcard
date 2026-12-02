@@ -2,12 +2,10 @@
 name: 1min
 tier: workflow
 description: >
-  Fast pick-and-do from the weekly todo of the personal wiki: read the open
-  items, offer three that fit in 1-5 minutes, take "1", "2 done" or "1 done 3
-  done" as replies, add context only on request, and tidy up after a done.
-  Load on "1min", "I have a few minutes", "quick wins", "something small to
-  do". Do NOT load to add a todo (see `todo`), to plan the week, or to work a
-  task that needs more than five minutes.
+  Fast pick-and-do from the weekly todo of the personal wiki: offer three items
+  that fit in 1-5 minutes, mark done on reply. Load on "1min", "I have a few
+  minutes", "quick wins", "something small to do". Do NOT load to add a todo
+  (`todo`), plan the week or work a task over five minutes.
 trigger: /1min
 ---
 
@@ -81,15 +79,10 @@ Then show replacements for the freed slots with section 1 and end.
 ## Hard rules
 
 - Never spend more than two tool calls before the first offer.
-- Never open a linked page before the reader asks for context or picks the item.
-- Never edit a weekly note line other than the one the reader marked done.
-- Never mark an item done on a number the reader did not give.
-- Never hardcode a vault or weekly note path; read it from `wiki doctor --json`.
-- Never add todo lines without the reader's yes.
 
 ## Provenance and maintenance
 
-Updated: 2026-11-23. Requested by the user; no session evidence yet. The done-marker form is not confirmed against a real vault: first use settles it.
+Updated: 2026-12-02. Requested by the user; no session evidence yet. The done-marker form is not confirmed against a real vault: first use settles it.
 
 Re-verification commands:
 ```bash

@@ -2,13 +2,10 @@
 name: todo
 tier: workflow
 description: >
-  Capture a follow-up in the personal wiki from any session: a one-line todo
-  in the weekly note, or a task note when the item needs its own
-  page, linked back to what spawned it. Load on "add to my todo", "remind me
-  to", "park this", "follow up on", "track this as a task". Do NOT load for
-  the weekly week-start routine, for findings worth a report (see `capture`),
-  for tasks of a code repo (see `tracker` in `project-management`), or for the
-  vault's frontmatter rules (see `wiki-model`).
+  Add a follow-up to the personal wiki: a one-line todo in the weekly note, or a
+  task note linked to its origin. Load on "add to my todo", "remind me to",
+  "park this", "follow up on". Do NOT load for reports (`capture`), repo tasks
+  (`tracker`) or frontmatter rules (`wiki-model`).
 trigger: /todo
 ---
 
@@ -74,15 +71,10 @@ Say which size you chose and why, the path or line written, and anything not don
 ## Hard rules
 
 - Never run `wiki add` or `wiki todo` without `--dedupe`.
-- Never hardcode the task folder or weekly note path. Read them from `wiki doctor --json`.
-- Never restate base frontmatter keys or allowed values. Point to `wiki-model`. Task keys come from existing task notes.
-- Never write more than the one direct edit named in section 3 into the weekly note.
-- Never make a task note for a one-line action.
-- Never create a task note without a link back to its origin and a line in the weekly note.
 
 ## Provenance and maintenance
 
-Updated: 2026-11-20. Sources: the `wiki` CLI help and `docs/reference/cli.md`, the vault `CLAUDE.md` (checkbox and link rules), and the existing task notes in `tasks_folder`.
+Updated: 2026-12-02. Sources: the `wiki` CLI help and `docs/reference/cli.md`, the vault `CLAUDE.md` (checkbox and link rules), and the existing task notes in `tasks_folder`.
 
 Re-verification commands:
 ```bash

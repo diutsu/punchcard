@@ -2,11 +2,10 @@
 name: excalidraw-import
 tier: leaf
 description: >
-  Turn an excalidraw.com share link (`#json=<id>,<key>`) into a local scene
-  file and a text digest of its labels, so the drawing can be filed into a
-  project as a document. Load when the user pastes an Excalidraw share link and
-  asks to import, snapshot, update or refetch it. Do NOT load to draw a new
-  diagram, to snapshot Google Docs or web pages, or to edit an existing scene.
+  Turn an excalidraw.com share link (`#json=<id>,<key>`) into a local scene file
+  and a text digest of its labels. Load when the user pastes an Excalidraw share
+  link and asks to import, snapshot, update or refetch it. Do NOT load to draw a
+  diagram, snapshot Google Docs or web pages, or edit a scene.
 trigger: /excalidraw-import
 ---
 
@@ -56,7 +55,7 @@ A share link holds an encrypted, compressed scene. The server stores the blob; t
 
 ## Provenance and maintenance
 
-Updated: 2026-11-15.
+Updated: 2026-12-02.
 
 Evidence: 2 sessions in the last 30 days.
 - A vault session imported one link, refreshed it, then swapped it for a second link; the decoder was rebuilt from scratch and fixed in about six rounds (header offset, nested chunks).

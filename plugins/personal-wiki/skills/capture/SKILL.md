@@ -2,15 +2,10 @@
 name: capture
 tier: workflow
 description: >
-  File something into the personal wiki from any session, through the `wiki`
-  CLI: a raw blob (pasted text, a bare URL, a half-formed thought, a screenshot
-  description) or a finished report the session hands over (investigation,
-  audit, changeset, postmortem). Decides the folder, type, role, tags and
-  expiry, writes the doc or a one-line entry, and returns its wikilink. Load on
-  "capture this", "save this", "note this for later", "file this", "write this
-  up", "save a report". Do NOT load to draft or edit prose (see `techdocs`), to
-  fetch a page behind a URL, to add a todo line or task note, or to check and
-  repair existing docs.
+  File something into the personal wiki through the `wiki` CLI: a blob, bare
+  URL, thought or finished report. Load on "capture this", "save this", "note
+  this for later", "file this", "save a report". Do NOT load to draft prose
+  (`techdocs`), fetch a URL, add a todo (`todo`) or repair docs (`audit`).
 trigger: /capture
 ---
 
@@ -31,7 +26,7 @@ The value is the decision: where it goes, what it is, how long it lives. The wri
 
 ## 1. Precondition
 
-1. Run `wiki doctor --json`. On failure, tell the user and stop. Never write a vault file by hand: that skips frontmatter, naming and vocab checks.
+1. Run `wiki doctor --json`. On failure, tell the user and stop.
 2. Load `wiki-model` for the base frontmatter, roles and vocab.
 
 ## 2. Classify the input
@@ -87,17 +82,12 @@ Source links (`github-pr`, `jira` and similar) have no `wiki capture` flag. Edit
 
 ## Hard rules
 
-- Never write into the vault without `wiki`; never outside `vault_root`.
-- Never draft or restyle report prose here. File what the author or `techdocs` produced.
-- Never default a capture to `sot`. Promotion is the user's call.
-- Never create a second doc when one on the topic exists.
-- Never invent a folder, a `type` or a tag outside the vault vocab.
+- Never write into the vault without `wiki`, which checks frontmatter, naming and vocab; never outside `vault_root`.
 - Never run `wiki capture` or `wiki add` just to test; both write to the vault.
-- Never fetch a URL's content in this skill.
 
 ## Provenance and maintenance
 
-Updated: 2026-11-20. Sources: the `wiki` CLI help, the `wiki-model` skill, and the capture and report-filing procedures of the owner's vault.
+Updated: 2026-12-02. Sources: the `wiki` CLI help, the `wiki-model` skill, and the capture and report-filing procedures of the owner's vault.
 
 Re-verification commands:
 ```bash
