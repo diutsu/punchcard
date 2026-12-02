@@ -29,6 +29,7 @@ Repository: `https://github.com/diutsu/punchcard`
 | `away-mode` | Run without the user present, logging decisions |
 | `run-report` | Report the outcome of a long operation |
 | `skill-reviewer` | Mine past sessions for repeated work and draft skills in `wip` |
+| `feedback-loop` | Review recent sessions for which skills helped, were ignored or fought, and propose improvements |
 | `skill-maintenance` | Keep the skill library organised and free of drift |
 
 ### coding

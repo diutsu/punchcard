@@ -15,7 +15,7 @@ How the agent works with this user in every session.
   - `project-map`: locate the right doc.
   - `project-doctor`: validate a repo's setup.
   - `away-mode`, `run-report`: run unattended, then report the result.
-  - `skill-reviewer`, `skill-maintenance`: keep the skill library healthy.
+  - `skill-reviewer`, `feedback-loop`, `skill-maintenance`: keep the skill library healthy.
 - **Status line script** (`scripts/statusline.py`, Claude Code only). Set `STATUSLINE_WORKSPACE_DIR` if you want the project segment to show the top-level folder under a shared workspace directory.
 
 ## Enable the status line (Claude Code)
