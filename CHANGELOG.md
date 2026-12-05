@@ -6,6 +6,7 @@ One line per user-visible change or project milestone, newest first.
 
 ### Added
 
+- Six drafts in `wip`: `code-health` (the standard), `health-review` (review by it), `plan-health` (a health gate inside planning), `goal-closure` (close only when every step is done and the goal is observed in the target state), `ai-slop-check` and `design-laws`.
 - `feedback-loop` in `punchcard`: reviews recent sessions for which skills helped, were ignored or fought, and proposes skill improvements with evidence without changing anything.
 - `personal-wiki` plugin for a personal Obsidian wiki run through the `wiki` CLI: `wiki-model` (the vault model), `wiki-setup`, `capture`, `recall` with the `vault-librarian` agent, `audit` (on `wiki audit` and `wiki fix`) and `todo`.
 - `personal-wiki` ships a root `plugin.json`, `.codex-plugin/plugin.json` and an entry in `.agents/plugins/marketplace.json`, like the other plugins.
